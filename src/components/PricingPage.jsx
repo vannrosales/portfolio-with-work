@@ -65,7 +65,7 @@ const REFERRAL_STEPS = [
   {
     num: '02',
     title: 'Project kicks off',
-    body: 'Once the scope is approved, your referral commission is locked in — 10% to 20% based on project tier.',
+    body: 'Once the scope is approved, your referral commission is locked in — 5% to 10% based on project tier.',
   },
   {
     num: '03',
@@ -149,8 +149,8 @@ export default function PricingPage() {
   };
 
   const activeEstimate = currency === 'PHP' ? estimatePHP : estimateUSD;
-  const minCommission = activeEstimate * 0.1;
-  const maxCommission = activeEstimate * 0.2;
+  const minCommission = activeEstimate * 0.05;
+  const maxCommission = activeEstimate * 0.1;
 
   return (
     <AnimatePresence>
@@ -280,7 +280,7 @@ export default function PricingPage() {
                     href="#referral-program"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-line bg-bg hover:border-fg transition-all font-serif italic text-xl leading-none text-fg"
                   >
-                    <span>Earn 10–20% referral</span>
+                    <span>Earn 5–10% referral</span>
                     <span className="not-italic font-sans text-sm">↓</span>
                   </a>
                 </div>
@@ -438,12 +438,12 @@ export default function PricingPage() {
                     <h2 className="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-[-0.025em]">
                       Refer a client,
                       <br />
-                      <em className="text-muted">earn 10% – 20%.</em>
+                      <em className="text-muted">earn 5% – 10%.</em>
                     </h2>
 
                     <p className="mt-5 text-muted text-sm sm:text-base max-w-xl leading-relaxed">
                       Know someone who needs a website, web platform, or mobile app? Send them my
-                      way and earn <strong className="text-fg font-medium">10% to 20%</strong> of
+                      way and earn <strong className="text-fg font-medium">5% to 10%</strong> of
                       the total project price — no cap on referrals.
                     </p>
 
@@ -465,7 +465,7 @@ export default function PricingPage() {
                         Commission Estimator
                       </span>
                       <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-line text-muted">
-                        10% – 20%
+                        5% – 10%
                       </span>
                     </div>
 
@@ -510,7 +510,7 @@ export default function PricingPage() {
                     <div className="mt-6 pt-5 border-t border-line/80 grid grid-cols-2 gap-3">
                       <div className="rounded-xl border border-line bg-fg/[0.03] p-3.5">
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-muted">
-                          Standard (10%)
+                          Standard (5%)
                         </span>
                         <span className="block font-serif text-3xl text-fg tabular-nums mt-1">
                           {formatMoney(minCommission, currency)}
@@ -519,7 +519,7 @@ export default function PricingPage() {
 
                       <div className="rounded-xl border border-fg/40 bg-fg/[0.06] p-3.5">
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-fg">
-                          Full System (20%)
+                          Full System (10%)
                         </span>
                         <span className="block font-serif text-3xl text-fg tabular-nums mt-1">
                           {formatMoney(maxCommission, currency)}

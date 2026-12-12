@@ -181,7 +181,7 @@ export default function Hero() {
                 Pricing <span className="text-muted font-normal">· 20–30% off</span>
               </p>
               <p className="font-mono text-[11px] text-muted mt-0.5">
-                10–20% referral
+                5–10% referral
               </p>
             </div>
 
