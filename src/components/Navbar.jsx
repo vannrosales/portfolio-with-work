@@ -7,6 +7,7 @@ const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'About', href: '#about' },
+  { label: 'Pricing', href: '#pricing', isPricing: true },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -47,7 +48,19 @@ export default function Navbar() {
           <span className="hidden md:block tabular-nums text-muted">Philippines — {time}</span>
           <nav className="flex items-center gap-6">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="link hidden sm:inline">{l.label}</a>
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={(e) => {
+                  if (l.isPricing) {
+                    e.preventDefault();
+                    window.dispatchEvent(new CustomEvent('open-pricing-page'));
+                  }
+                }}
+                className="link hidden sm:inline"
+              >
+                {l.label}
+              </a>
             ))}
             <ThemeToggle />
             <button
@@ -88,7 +101,13 @@ export default function Navbar() {
                 <motion.a
                   key={l.href}
                   href={l.href}
-                  onClick={close}
+                  onClick={(e) => {
+                    close();
+                    if (l.isPricing) {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent('open-pricing-page'));
+                    }
+                  }}
                   initial={{ y: 24, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: 16, opacity: 0 }}

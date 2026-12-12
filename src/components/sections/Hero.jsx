@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Snowflake } from 'lucide-react';
 import pixelPic from '../../assets/avatar.png';
 import pixelPicBlink from '../../assets/avatar-blink.png';
 import BirthdayCounter from '../BirthdayCounter';
@@ -163,6 +164,34 @@ export default function Hero() {
           />
 
           <BirthdayCounter />
+
+          {/* Minimalist Pricing & Holiday Offer Trigger */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-pricing-page'))}
+            className="group h-[62px] px-4 rounded-2xl border border-line bg-bg/80 hover:border-fg/50 backdrop-blur-xs inline-flex items-center gap-3.5 text-left transition-colors cursor-pointer select-none"
+          >
+            <Snowflake
+              className="w-4 h-4 text-muted group-hover:text-fg transition-all duration-500 group-hover:rotate-45 shrink-0"
+              aria-hidden="true"
+            />
+
+            <div className="leading-tight">
+              <p className="text-sm font-medium text-fg">
+                Pricing <span className="text-muted font-normal">· 20–30% off</span>
+              </p>
+              <p className="font-mono text-[11px] text-muted mt-0.5">
+                10–20% referral
+              </p>
+            </div>
+
+            <span
+              className="ml-1 font-mono text-xs text-muted group-hover:text-fg group-hover:translate-x-0.5 transition-all"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </button>
         </motion.div>
       </div>
 

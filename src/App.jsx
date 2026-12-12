@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Content from './components/Content';
 import DevStationBadge from './components/DevStationBadge';
 import NotesLedgerModal from './components/NotesLedgerModal';
+import PricingPage from './components/PricingPage';
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Content />
       <DevStationBadge />
       <NotesLedgerModal />
+      <PricingPage />
     </div>
   );
 }
