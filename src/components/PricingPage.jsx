@@ -226,22 +226,6 @@ export default function PricingPage() {
           <main className="relative z-10 mx-auto max-w-6xl px-6 pb-24">
             {/* PRICING HERO SECTION */}
             <section className="pt-14 sm:pt-20 pb-14 sm:pb-20 border-b border-line">
-              {/* Holiday Pill */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.05, ease }}
-                className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-line bg-bg/90 text-xs mb-8"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <Snowflake className="w-3.5 h-3.5 text-fg" aria-hidden="true" />
-                <span className="font-mono uppercase tracking-[0.18em] text-[11px] text-fg">
-                  Christmas Promo · Save 20% – 30% on all bookings
-                </span>
-              </motion.div>
 
               {/* Editorial Display Headline */}
               <motion.h1
