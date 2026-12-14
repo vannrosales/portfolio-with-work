@@ -26,6 +26,11 @@ export const projects = [
   {
     title: 'Shutterbox - Photobooth Financial Tracker & Queue Management System.',
     description: 'Features offline application , live queue calling + kiosk display, multi-location financial tracking, and bookings.',
+    highlights: [
+      'Runs 100% offline as a native desktop app so booth operations never stall during poor event Wi-Fi.',
+      'Live queue calling synchronized with a dedicated customer-facing kiosk display.',
+      'Unified multi-location financial ledger tracking daily bookings, packages, and branch revenue.'
+    ],
     tags: ['Rust(Tauri)', 'React Typescript', 'Tailwind CSS', 'SQLite'],
     link: '#',
     year: 'Full-Stack Developer',
@@ -34,6 +39,11 @@ export const projects = [
   {
     title: 'JK Boutique',
     description: 'Commerce platform connecting digital apparel drops with in-store physical holds. Features dual-role authentication and real-time inventory tracking.',
+    highlights: [
+      'Bridges online drop browsing with instant in-store physical reservation holds.',
+      'Dual-role authentication separating shopper accounts from store inventory managers.',
+      'Real-time stock updates prevent overselling during high-demand apparel releases.'
+    ],
     tags: ['Next.js', 'Server Actions', 'Tailwind CSS'],
     link: 'https://jk-boutique.vercel.app/',
     year: 'Full-Stack Developer',
@@ -42,6 +52,11 @@ export const projects = [
   {
     title: 'SIP Mobile Bar',
     description: 'Custom booking and interactive drink catalog platform designed for private events, dynamic pricing calculations, and reservation management.',
+    highlights: [
+      'Interactive cocktail and package catalog allowing clients to browse event offerings effortlessly.',
+      'Dynamic pricing calculator that updates totals live based on guest count and menu tiers.',
+      'Streamlined event reservation workflow tailored for weddings, parties, and corporate bookings.'
+    ],
     tags: ['Vue 3', 'TypeScript', 'Tailwind CSS'],
     link: 'https://sip-mobile-bar-app.netlify.app/',
     year: 'Frontend Developer',
@@ -50,6 +65,11 @@ export const projects = [
   {
     title: 'iESMS — University Extension Management System',
     description: 'Digitized monitoring platform specialized in data analytics regarding participants involved in university extension services across all campuses.',
+    highlights: [
+      'Centralized participant and program tracking across all university campuses in one relational database.',
+      'Role-based access control tailored for coordinators, reviewers, and institutional administrators.',
+      'Automated analytics dashboards replacing manual spreadsheet consolidation for university reporting.'
+    ],
     tags: ['Bootstrap', 'Vanilla JS'],
     link: 'https://github.com/vannrosales',
     year: 'Lead Full-Stack Architect',
@@ -58,6 +78,11 @@ export const projects = [
   {
     title: 'Amo Na',
     description: 'Cross-platform mobile application featuring categorized expense management, item budgeting, and offline-first local state storage.',
+    highlights: [
+      'Offline-first local persistence lets users log daily expenses instantly without an internet connection.',
+      'Categorized spending breakdowns and item-level budget tracking for clear personal finance oversight.',
+      'Cross-platform iOS & Android architecture built for fast everyday mobile entry.'
+    ],
     tags: ['React Native', 'Expo Router'],
     link: 'https://github.com/vannrosales',
     year: 'Mobile Application Engineer',
@@ -66,6 +91,11 @@ export const projects = [
   {
     title: 'COE Dean\'s Office System — EVSU',
     description: 'Internal administrative management tool built to digitize student service requests, meeting records, and college department operations.',
+    highlights: [
+      'Digitized paper-based student service requests and internal department routing.',
+      'Structured archive for meeting records, memos, and administrative documents.',
+      'Designed directly with college staff to match real day-to-day office workflows.'
+    ],
     tags: ['Tailwind CSS', 'Vanilla JS'],
     link: 'https://github.com/vannrosales',
     year: 'Institutional Full-Stack Developer',
@@ -74,6 +104,11 @@ export const projects = [
   {
     title: 'Story Stream Digital Publication',
     description: 'Digital publication and content curation platform built with the Luma Framework for seamless online media delivery.',
+    highlights: [
+      'Editorial reading layout engineered for fast article loading and comfortable long-form reading.',
+      'Structured content curation workflow for publishing and organizing digital stories.',
+      'Responsive media delivery optimized across desktop and mobile readers.'
+    ],
     tags: ['Luma Framework', 'PHP'],
     link: 'https://stroystream.online/?i=1',
     year: 'Web Developer & UI Designer',
@@ -82,6 +117,11 @@ export const projects = [
   {
     title: 'Vann Birthday Celebration App',
     description: 'Interactive real-time guest experience app with photo memories, Firebase live message board, and guestbook.',
+    highlights: [
+      'Real-time Firebase message board updating guest greetings live without page refreshes.',
+      'Curated photo memory gallery and digital guestbook tailored for event attendees.',
+      'Mobile-first experience designed for guests scanning and posting directly from their phones.'
+    ],
     tags: ['Vue.js', 'Firebase', 'Tailwind CSS'],
     link: 'https://vann-birthday-app.netlify.app/',
     year: 'Frontend / Full-Stack Engineer',
@@ -90,6 +130,11 @@ export const projects = [
   {
     title: 'V and G Smart System Platform',
     description: 'Community governance portal designed to streamline civic engagement, transparency, and local administration with dual-portal auth.',
+    highlights: [
+      'Dual-portal authentication separating citizen services from administrative governance tools.',
+      'Centralized announcements and service tracking to improve local transparency.',
+      'Clean, accessible interface built for residents across both desktop and mobile browsers.'
+    ],
     tags: ['React', 'Tailwind CSS', 'Authentication'],
     link: 'https://v-and-g-smart-system.netlify.app/',
     year: 'Lead Full-Stack Developer',
@@ -98,6 +143,11 @@ export const projects = [
   {
     title: 'PickleBook — Leyte Court Reservations',
     description: 'Pickleball court reservation and management platform featuring venue discovery, time slot booking, and automated payment splits.',
+    highlights: [
+      'Local venue discovery with clear real-time court availability and time-slot selection.',
+      'Automated group payment splitting so players can book courts without manual chasing.',
+      'Venue management tools to track schedules, reservations, and daily court utilization.'
+    ],
     tags: ['Full-Stack', 'Reservations'],
     link: 'https://github.com/vannrosales',
     year: 'Full-Stack Developer',

@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Snowflake, Check, ArrowUpRight } from 'lucide-react';
+import { Snowflake, Check, ArrowUpRight, X, Copy } from 'lucide-react';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
+
+const EMAIL = 'giovannihanzguino@gmail.com';
+const FACEBOOK_URL = 'https://www.facebook.com/nnav.08';
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -91,6 +95,281 @@ const PRESETS_USD = [
   { label: '$4k', value: 4000 },
 ];
 
+const FAQ_ITEMS = [
+  {
+    q: 'How do payments work?',
+    a: 'Projects start with a 50% downpayment upon scope approval, with the remaining 50% settled upon final review and launch. Milestone splits are also available for larger systems.',
+  },
+  {
+    q: 'Are hosting, domains, and cloud fees included?',
+    a: 'Listed rates cover the project development fee only. Custom domains, web hosting, cloud databases, or third-party subscriptions are billed separately depending on your business needs, and I will help set up the most cost-effective setup for you.',
+  },
+  {
+    q: 'Are revisions and post-launch support included?',
+    a: 'Yes. Every package includes dedicated review rounds during development plus a post-launch support window to ensure everything runs smoothly for your team.',
+  },
+  {
+    q: 'How and when are 5%–10% referral payouts sent?',
+    a: 'Once your referred client approves the project scope and settles payment, your 5%–10% commission is sent directly via GCash, bank transfer, or PayPal. There is no limit on referrals.',
+  },
+];
+
+function FaqAccordion() {
+  const [openIdx, setOpenIdx] = useState(0);
+
+  return (
+    <section id="pricing-faq" className="pt-14 sm:pt-20 scroll-mt-20">
+      <div className="mb-8">
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          03 · Common Questions
+        </span>
+        <h2 className="font-serif text-3xl sm:text-5xl mt-1">
+          Before we <em>start.</em>
+        </h2>
+      </div>
+
+      <div className="border-t border-line">
+        {FAQ_ITEMS.map((item, idx) => {
+          const isOpen = openIdx === idx;
+          return (
+            <div key={item.q} className="border-b border-line">
+              <button
+                type="button"
+                onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                aria-expanded={isOpen}
+                className="w-full py-5 sm:py-6 flex items-baseline justify-between gap-6 text-left cursor-pointer group"
+              >
+                <span className="font-serif text-2xl sm:text-3xl text-fg group-hover:italic transition-all">
+                  {item.q}
+                </span>
+                <span
+                  className={`font-mono text-sm text-muted group-hover:text-fg transition-transform duration-300 shrink-0 ${
+                    isOpen ? 'rotate-45 text-fg' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </button>
+
+              <motion.div
+                initial={false}
+                animate={{
+                  height: isOpen ? 'auto' : 0,
+                  opacity: isOpen ? 1 : 0,
+                }}
+                transition={{ duration: 0.32, ease }}
+                className="overflow-hidden"
+              >
+                <p className="pb-6 text-sm sm:text-base text-muted leading-relaxed max-w-3xl">
+                  {item.a}
+                </p>
+              </motion.div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function InquiryModal({ context, onClose }) {
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
+  const [details, setDetails] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const summaryText = [
+    context.type === 'referral' ? '[REFERRAL INQUIRY]' : '[PROJECT INQUIRY]',
+    `Selection: ${context.label}`,
+    `Name: ${name.trim()}`,
+    `Contact: ${contact.trim()}`,
+    details.trim() ? `Details: ${details.trim()}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!name.trim() || !contact.trim() || submitting) return;
+    setSubmitting(true);
+
+    if (isSupabaseConfigured && supabase) {
+      try {
+        await supabase.from('project_inquiries').insert([
+          {
+            inquiry_type: context.type,
+            package_label: context.label,
+            name: name.trim(),
+            contact: contact.trim(),
+            details: details.trim(),
+            created_at: new Date().toISOString(),
+          },
+        ]);
+      } catch {
+        // Fallback: user can also send immediately via Messenger or Email below
+      }
+    }
+
+    setSubmitting(false);
+    setSubmitted(true);
+  };
+
+  const handleCopyAndOpenFacebook = async () => {
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard may be blocked in insecure contexts
+    }
+    window.open(FACEBOOK_URL, '_blank', 'noopener,noreferrer');
+  };
+
+  const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
+    `${context.type === 'referral' ? 'Referral' : 'Project'} Inquiry — ${context.title}`
+  )}&body=${encodeURIComponent(summaryText)}`;
+
+  return (
+    <div className="fixed inset-0 z-60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        onClick={onClose}
+        className="absolute inset-0 bg-black/55 backdrop-blur-xs cursor-pointer"
+        aria-hidden="true"
+      />
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 12 }}
+        transition={{ duration: 0.35, ease }}
+        className="relative z-10 w-full max-w-lg rounded-2xl border border-line bg-bg text-fg p-6 sm:p-8 shadow-2xl"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              {context.type === 'referral' ? 'Referral Partner' : 'Christmas Booking'}
+            </span>
+            <h3 className="font-serif italic text-3xl text-fg leading-tight mt-0.5">
+              {context.title}
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-8 h-8 rounded-full border border-line hover:border-fg hover:bg-fg hover:text-bg flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            aria-label="Close inquiry modal"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Pre-filled Selection Pill */}
+        <div className="mt-4 px-3.5 py-2.5 rounded-xl border border-line bg-fg/[0.03] font-mono text-xs text-fg">
+          {context.label}
+        </div>
+
+        {!submitted ? (
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <label className="block">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                Your Name
+              </span>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Juan Dela Cruz"
+                className="mt-1.5 w-full bg-transparent border-0 border-b border-line py-2 text-base text-fg focus:outline-none focus:border-fg transition-colors placeholder:text-muted/50"
+              />
+            </label>
+
+            <label className="block">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                Facebook / Email / Phone
+              </span>
+              <input
+                type="text"
+                required
+                value={contact}
+                onChange={(e) => setContact(e.target.value)}
+                placeholder="e.g. fb.com/juan or juan@gmail.com"
+                className="mt-1.5 w-full bg-transparent border-0 border-b border-line py-2 text-base text-fg focus:outline-none focus:border-fg transition-colors placeholder:text-muted/50"
+              />
+            </label>
+
+            <label className="block">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                {context.type === 'referral'
+                  ? 'Who are you referring & what do they need?'
+                  : 'Brief project details (optional)'}
+              </span>
+              <textarea
+                rows={3}
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                placeholder={
+                  context.type === 'referral'
+                    ? 'Business name, type of website/system they need…'
+                    : 'Tell me a little about your business and target launch…'
+                }
+                className="mt-1.5 w-full resize-none bg-transparent border-0 border-b border-line py-2 text-base text-fg focus:outline-none focus:border-fg transition-colors placeholder:text-muted/50"
+              />
+            </label>
+
+            <button
+              type="submit"
+              disabled={submitting || !name.trim() || !contact.trim()}
+              className="w-full group inline-flex items-center justify-between px-5 py-3.5 rounded-xl border border-fg bg-fg text-bg hover:bg-transparent hover:text-fg transition-all cursor-pointer disabled:opacity-40"
+            >
+              <span className="font-serif italic text-xl leading-none">
+                {submitting ? 'Sending…' : 'Continue & send inquiry'}
+              </span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </form>
+        ) : (
+          <div className="mt-6 space-y-5">
+            <div className="rounded-xl border border-line bg-fg/[0.03] p-4">
+              <p className="font-serif italic text-2xl text-fg">Inquiry received!</p>
+              <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                For the fastest reply, send your pre-filled summary directly via Facebook or Email:
+              </p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={handleCopyAndOpenFacebook}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-fg bg-fg text-bg hover:bg-transparent hover:text-fg transition-all text-xs font-mono uppercase tracking-wider cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{copied ? 'Copied! Opening FB…' : 'Copy & DM on FB'}</span>
+              </button>
+
+              <a
+                href={mailtoHref}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-line bg-bg hover:border-fg transition-all text-xs font-mono uppercase tracking-wider text-fg"
+              >
+                <span>Send via Email</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
 function formatMoney(amount, currency) {
   if (currency === 'PHP') {
     return `₱${Math.round(amount).toLocaleString('en-US')}`;
@@ -108,6 +387,7 @@ export default function PricingPage() {
   const [currency, setCurrency] = useState('PHP');
   const [estimatePHP, setEstimatePHP] = useState(45000);
   const [estimateUSD, setEstimateUSD] = useState(1200);
+  const [inquiryContext, setInquiryContext] = useState(null);
 
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
@@ -128,7 +408,11 @@ export default function PricingPage() {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
+        if (inquiryContext) {
+          setInquiryContext(null);
+        } else {
+          setIsOpen(false);
+        }
       }
     };
 
@@ -143,19 +427,22 @@ export default function PricingPage() {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, inquiryContext]);
 
-  const closeAndContact = () => {
-    setIsOpen(false);
-    if (window.location.hash === '#pricing') {
-      window.history.replaceState(null, '', window.location.pathname);
-    }
-    setTimeout(() => {
-      const contactEl = document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 350);
+  const openPackageInquiry = (tier, discountedPrice) => {
+    setInquiryContext({
+      type: 'booking',
+      title: `Claim ${tier.discount}% off`,
+      label: `${tier.name} · -${tier.discount}% Xmas (Starts at ${formatMoney(discountedPrice, currency)})`,
+    });
+  };
+
+  const openReferralInquiry = () => {
+    setInquiryContext({
+      type: 'referral',
+      title: 'Refer a project',
+      label: `Est. Project ${formatMoney(activeEstimate, currency)} · Commission ${formatMoney(minCommission, currency)} – ${formatMoney(maxCommission, currency)} (5–10%)`,
+    });
   };
 
   const handleClose = () => {
@@ -410,7 +697,7 @@ export default function PricingPage() {
                       {/* CTA */}
                       <button
                         type="button"
-                        onClick={closeAndContact}
+                        onClick={() => openPackageInquiry(tier, discountedPrice)}
                         className={`mt-8 w-full group inline-flex items-center justify-between px-5 py-3.5 rounded-xl border transition-all cursor-pointer ${
                           tier.popular
                             ? 'border-fg bg-fg text-bg hover:bg-transparent hover:text-fg'
@@ -584,7 +871,7 @@ export default function PricingPage() {
 
                     <button
                       type="button"
-                      onClick={closeAndContact}
+                      onClick={openReferralInquiry}
                       className="mt-6 w-full group inline-flex items-center justify-between px-5 py-3 rounded-xl border border-fg bg-fg text-bg hover:bg-transparent hover:text-fg transition-all cursor-pointer"
                     >
                       <span className="font-serif italic text-xl leading-none">
@@ -596,7 +883,20 @@ export default function PricingPage() {
                 </div>
               </div>
             </section>
+
+            {/* MINIMALIST FAQ ACCORDION */}
+            <FaqAccordion />
           </main>
+
+          {/* Pre-Filled Booking & Referral Inquiry Modal */}
+          <AnimatePresence>
+            {inquiryContext && (
+              <InquiryModal
+                context={inquiryContext}
+                onClose={() => setInquiryContext(null)}
+              />
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>

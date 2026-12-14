@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, Check, X } from 'lucide-react';
 import { projects } from '../../data';
 import ProjectCard from '../ProjectCard';
 import SectionHead from '../SectionHead';
@@ -320,6 +320,22 @@ export default function Projects() {
                   <p className="mt-6 text-base text-fg/90 leading-relaxed">
                     {selectedProject.description}
                   </p>
+
+                  {selectedProject.highlights?.length > 0 && (
+                    <div className="mt-8 pt-6 border-t border-line">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted mb-4">
+                        Key Highlights &amp; Outcomes
+                      </p>
+                      <ul className="space-y-3">
+                        {selectedProject.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-3 text-sm text-fg/90 leading-relaxed">
+                            <Check className="w-4 h-4 text-fg shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   <div className="mt-8 pt-6 border-t border-line">
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted mb-3">
