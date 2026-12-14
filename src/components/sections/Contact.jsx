@@ -21,7 +21,22 @@ export default function Contact() {
         <ScrollReveal delay={0.12}><em className="pl-[0.6em]">talk.</em></ScrollReveal>
       </h2>
 
-      <ScrollReveal delay={0.15} className="mt-16">
+      {/* Pricing & Holiday Rates CTA Strip */}
+      <ScrollReveal delay={0.14} className="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-line py-5">
+        <p className="text-sm text-muted">
+          Have a project in mind? <span className="text-fg">Christmas 20–30% off</span> &amp; <span className="text-fg">5–10% referral</span> rates are open.
+        </p>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('open-pricing-page'))}
+          className="group inline-flex items-center gap-2 font-serif italic text-2xl text-fg cursor-pointer"
+        >
+          <span className="link">View pricing &amp; offers</span>
+          <span className="not-italic font-sans text-base transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </button>
+      </ScrollReveal>
+
+      <ScrollReveal delay={0.18} className="mt-12">
         <p className="text-xs text-muted mb-4">Elsewhere</p>
         <ul className="border-t border-line">
           {socials.map((s) => (

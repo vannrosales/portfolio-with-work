@@ -14,7 +14,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="link font-serif italic text-lg leading-none focus:outline-none"
+      className="link font-serif italic text-lg leading-none focus:outline-none cursor-pointer"
       aria-label="Toggle dark mode"
     >
       {isDark ? 'Day' : 'Night'}
