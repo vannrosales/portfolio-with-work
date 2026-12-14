@@ -4,11 +4,11 @@ import ThemeToggle from './ThemeToggle';
 import Logo from './Logo';
 
 const navLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'About', href: '#about' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Work', href: '#work', id: 'work' },
+  { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Pricing', href: '#pricing', isPricing: true },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
 function useManilaClock() {
@@ -24,6 +24,7 @@ function useManilaClock() {
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const time = useManilaClock();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
@@ -31,6 +32,26 @@ export default function Navbar() {
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
   }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    const ids = ['about', 'work', 'experience', 'contact'];
+    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const close = () => setIsMobileMenuOpen(false);
 
@@ -47,21 +68,26 @@ export default function Navbar() {
           <Logo onClick={close} />
           <span className="hidden md:block tabular-nums text-muted">Philippines — {time}</span>
           <nav className="flex items-center gap-6">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={(e) => {
-                  if (l.isPricing) {
-                    e.preventDefault();
-                    window.dispatchEvent(new CustomEvent('open-pricing-page'));
-                  }
-                }}
-                className="link hidden sm:inline"
-              >
-                {l.label}
-              </a>
-            ))}
+            {navLinks.map((l) => {
+              const isActive = l.id && activeSection === l.id;
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={(e) => {
+                    if (l.isPricing) {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent('open-pricing-page'));
+                    }
+                  }}
+                  className={`link hidden sm:inline transition-colors ${
+                    isActive ? 'text-fg font-medium' : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  {l.label}
+                </a>
+              );
+            })}
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

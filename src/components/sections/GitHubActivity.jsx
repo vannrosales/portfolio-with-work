@@ -32,7 +32,7 @@ export default function GitHubActivity() {
               src="https://ghchart.rshah.org/141414/vannrosales"
               alt="Giovanni's GitHub contribution chart"
               loading="lazy"
-              className="w-full h-auto mix-blend-multiply dark:mix-blend-normal dark:invert"
+              className="w-full h-auto mix-blend-multiply dark:invert dark:mix-blend-screen"
             />
             <p className="mt-3 text-xs text-muted flex justify-between">
               <span>@vannrosales</span>

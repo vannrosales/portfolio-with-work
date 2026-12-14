@@ -23,12 +23,18 @@ function getCategory(project) {
 export default function Projects() {
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
   const [filter, setFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const [active, setActive] = useState(null);
   const previewRef = useRef(null);
 
   const filteredProjects = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => getCategory(p) === filter)),
     [filter]
+  );
+
+  const visibleProjects = useMemo(
+    () => (viewMode === 'grid' && filter === 'all' && !showAll ? filteredProjects.slice(0, 6) : filteredProjects),
+    [filteredProjects, viewMode, filter, showAll]
   );
 
   // Cursor-trailing preview for the Index view
@@ -110,24 +116,44 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.55, ease }}
-            className="grid md:grid-cols-2 gap-x-10 gap-y-20"
           >
-            {filteredProjects.map((project, index) => {
-              const featured = filter === 'all' && index === 0;
-              return (
-                <motion.div
-                  key={project.title}
-                  layout
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.75, delay: (index % 2) * 0.1, ease }}
-                  className={featured ? 'md:col-span-2' : index % 2 === 0 ? 'md:mt-24' : ''}
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-12 md:gap-y-20">
+              {visibleProjects.map((project, index) => {
+                const featured = filter === 'all' && index === 0;
+                return (
+                  <motion.div
+                    key={project.title}
+                    layout
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.75, delay: (index % 2) * 0.1, ease }}
+                    className={featured ? 'md:col-span-2' : index % 2 === 0 ? 'md:mt-24' : ''}
+                  >
+                    <ProjectCard index={index} {...project} featured={featured} />
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {filter === 'all' && filteredProjects.length > 6 && (
+              <div className="mt-14 sm:mt-20 pt-8 border-t border-line flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="group inline-flex items-center gap-3 px-6 py-3 rounded-full border border-line hover:border-fg hover:bg-fg hover:text-bg transition-all cursor-pointer"
                 >
-                  <ProjectCard index={index} {...project} featured={featured} />
-                </motion.div>
-              );
-            })}
+                  <span className="font-serif italic text-xl leading-none">
+                    {showAll
+                      ? 'Show fewer projects'
+                      : `View all ${filteredProjects.length} projects`}
+                  </span>
+                  <span className="font-mono text-xs">
+                    {showAll ? '↑' : `+${filteredProjects.length - 6}`}
+                  </span>
+                </button>
+              </div>
+            )}
           </motion.div>
         ) : (
           <motion.ul

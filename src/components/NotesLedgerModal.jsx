@@ -286,7 +286,7 @@ export default function NotesLedgerModal() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease }}
           onClick={() => setActiveBoard('wishes')}
-          className="fixed right-0 top-[23%] -translate-y-1/2 z-40 group flex flex-col items-center py-2.5 px-2 rounded-l-2xl border-y border-l border-line bg-bg/95 backdrop-blur-md text-fg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.16)] dark:shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] hover:-translate-x-1 transition-all duration-300 cursor-pointer select-none"
+          className="fixed right-0 top-[23%] -translate-y-1/2 z-40 group flex flex-col items-center py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-l-xl sm:rounded-l-2xl border-y border-l border-line bg-bg/90 sm:bg-bg/95 backdrop-blur-md text-fg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.16)] dark:shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] hover:-translate-x-1 transition-all duration-300 cursor-pointer select-none opacity-85 hover:opacity-100"
           aria-label="Open Birthday Wishes"
         >
           <div className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-fg/[0.04] dark:bg-fg/[0.08] border border-line group-hover:border-fg/40 transition-all">
@@ -316,7 +316,7 @@ export default function NotesLedgerModal() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.6, ease }}
         onClick={() => setActiveBoard('messages')}
-        className="fixed right-0 top-[39%] -translate-y-1/2 z-40 group flex flex-col items-center py-2.5 px-2 rounded-l-2xl border-y border-l border-line bg-bg/95 backdrop-blur-md text-fg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.16)] dark:shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] hover:-translate-x-1 transition-all duration-300 cursor-pointer select-none"
+        className="fixed right-0 top-[39%] -translate-y-1/2 z-40 group flex flex-col items-center py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-l-xl sm:rounded-l-2xl border-y border-l border-line bg-bg/90 sm:bg-bg/95 backdrop-blur-md text-fg shadow-[0_10px_30px_-5px_rgba(0,0,0,0.16)] dark:shadow-[0_10px_30px_-5px_rgba(0,0,0,0.5)] hover:-translate-x-1 transition-all duration-300 cursor-pointer select-none opacity-85 hover:opacity-100"
         aria-label="Open Messages"
       >
         <div className="relative flex items-center justify-center w-8 h-8 rounded-xl bg-fg/[0.04] dark:bg-fg/[0.08] border border-line group-hover:border-fg/40 transition-all">

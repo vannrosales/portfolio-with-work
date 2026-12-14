@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Snowflake, Check, ArrowUpRight, Users } from 'lucide-react';
+import { Snowflake, Check, ArrowUpRight } from 'lucide-react';
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -9,7 +9,8 @@ const TIERS = [
     id: 'starter',
     num: '01',
     name: 'Brand & Business Website',
-    tagline: 'For businesses, founders, and professionals who want a polished online presence that converts visitors into clients.',
+    tagline:
+      'For businesses, founders, and professionals who want a polished online presence that converts visitors into clients.',
     discount: 20,
     timeline: '1 – 2 weeks',
     pricePHP: 15000,
@@ -25,7 +26,8 @@ const TIERS = [
     id: 'fullstack',
     num: '02',
     name: 'Business Web System',
-    tagline: 'Complete online platforms, client portals, booking systems, and management dashboards tailored to your operations.',
+    tagline:
+      'Complete online platforms, client portals, booking systems, and management dashboards tailored to your operations.',
     discount: 25,
     popular: true,
     timeline: '3 – 6 weeks',
@@ -42,7 +44,8 @@ const TIERS = [
     id: 'custom',
     num: '03',
     name: 'Complete Operations & Mobile Suite',
-    tagline: 'End-to-end business software spanning web, mobile, or desktop — built to scale across branches and teams.',
+    tagline:
+      'End-to-end business software spanning web, mobile, or desktop — built to scale across branches and teams.',
     discount: 30,
     timeline: '6 – 10 weeks',
     pricePHP: 90000,
@@ -72,6 +75,20 @@ const REFERRAL_STEPS = [
     title: 'Get paid directly',
     body: 'Receive your payout via GCash, bank transfer, or PayPal as soon as the client settles the project.',
   },
+];
+
+const PRESETS_PHP = [
+  { label: '₱15k', value: 15000 },
+  { label: '₱45k', value: 45000 },
+  { label: '₱90k', value: 90000 },
+  { label: '₱150k', value: 150000 },
+];
+
+const PRESETS_USD = [
+  { label: '$350', value: 350 },
+  { label: '$1.2k', value: 1200 },
+  { label: '$2.4k', value: 2400 },
+  { label: '$4k', value: 4000 },
 ];
 
 function formatMoney(amount, currency) {
@@ -151,15 +168,16 @@ export default function PricingPage() {
   const activeEstimate = currency === 'PHP' ? estimatePHP : estimateUSD;
   const minCommission = activeEstimate * 0.05;
   const maxCommission = activeEstimate * 0.1;
+  const presets = currency === 'PHP' ? PRESETS_PHP : PRESETS_USD;
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.5, ease }}
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ duration: 0.45, ease }}
           className="fixed inset-0 z-50 bg-bg text-fg overflow-y-auto min-h-screen selection:bg-fg selection:text-bg"
           role="dialog"
           aria-modal="true"
@@ -167,7 +185,7 @@ export default function PricingPage() {
         >
           {/* Subtle Architectural Dot-Grid Background */}
           <div
-            className="pointer-events-none fixed inset-0 opacity-[0.22] dark:opacity-[0.09]"
+            className="pointer-events-none fixed inset-0 opacity-[0.18] dark:opacity-[0.07]"
             style={{
               backgroundImage: 'radial-gradient(var(--line) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
@@ -175,12 +193,17 @@ export default function PricingPage() {
             aria-hidden="true"
           />
 
-          {/* Sticky Top Bar */}
+          {/* Sticky Minimal Top Bar */}
           <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md">
             <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between gap-4 text-sm">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
                   Pricing &amp; Offers
+                </span>
+                <span className="hidden sm:inline text-line">/</span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-fg">
+                  <Snowflake className="w-3 h-3 text-muted" aria-hidden="true" />
+                  <span>Christmas 20–30% Off</span>
                 </span>
               </div>
 
@@ -224,86 +247,105 @@ export default function PricingPage() {
           </header>
 
           <main className="relative z-10 mx-auto max-w-6xl px-6 pb-24">
-            {/* PRICING HERO SECTION */}
-            <section className="pt-14 sm:pt-20 pb-14 sm:pb-20 border-b border-line">
+            {/* COMPACT EDITORIAL PRICING HERO */}
+            <section className="pt-10 sm:pt-14 pb-10 sm:pb-12 border-b border-line">
+              {/* Minimalist Urgency Eyebrow */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.04, ease }}
+                className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-5"
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-fg opacity-50" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-fg" />
+                </span>
+                <span className="text-fg">Holiday Rates · 20–30% Off</span>
+                <span className="text-line">·</span>
+                <span>Limited December Slots</span>
+              </motion.div>
 
               {/* Editorial Display Headline */}
               <motion.h1
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, delay: 0.12, ease }}
-                className="font-serif text-[clamp(3rem,10vw,7.25rem)] leading-[0.92] tracking-[-0.035em]"
+                transition={{ duration: 0.7, delay: 0.1, ease }}
+                className="font-serif text-[clamp(2.75rem,8vw,5.75rem)] leading-[0.94] tracking-[-0.03em]"
               >
-                Transparent pricing
-                <br />
+                Transparent pricing{' '}
                 <span className="text-muted">for software built</span> <em>to last.</em>
               </motion.h1>
 
               {/* Hero Bottom Row */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, delay: 0.22, ease }}
-                className="mt-10 grid gap-8 md:grid-cols-[1.3fr_1fr] items-end"
+                transition={{ duration: 0.7, delay: 0.18, ease }}
+                className="mt-7 grid gap-6 md:grid-cols-[1.4fr_auto] items-end"
               >
-                <p className="text-muted text-base sm:text-lg max-w-xl leading-relaxed">
+                <p className="text-muted text-sm sm:text-base max-w-xl leading-relaxed">
                   Clear, fixed-scope packages built around your business goals — faster turnaround,
                   zero hidden fees, and reliable delivery from day one. Book this Christmas season
                   to lock in <span className="text-fg font-medium">20%–30% off</span>.
                 </p>
 
-                <div className="flex flex-wrap md:justify-end gap-3">
+                <div className="flex flex-wrap items-center gap-6 text-sm">
                   <a
                     href="#pricing-tiers"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-fg bg-fg text-bg hover:bg-transparent hover:text-fg transition-all font-serif italic text-xl leading-none"
+                    className="link font-serif italic text-xl leading-none text-fg"
                   >
-                    <span>Explore packages</span>
-                    <span className="not-italic font-sans text-sm">↓</span>
+                    Explore packages ↓
                   </a>
                   <a
                     href="#referral-program"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-line bg-bg hover:border-fg transition-all font-serif italic text-xl leading-none text-fg"
+                    className="link font-serif italic text-xl leading-none text-muted hover:text-fg"
                   >
-                    <span>Earn 5–10% referral</span>
-                    <span className="not-italic font-sans text-sm">↓</span>
+                    5–10% referral program ↓
                   </a>
                 </div>
               </motion.div>
             </section>
 
-            {/* PRICING TIERS GRID */}
-            <section id="pricing-tiers" className="py-16 sm:py-24 scroll-mt-20">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
+            {/* ARCHITECTURAL 3-COLUMN PRICING LEDGER */}
+            <section id="pricing-tiers" className="py-12 sm:py-16 scroll-mt-20">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
                 <div>
                   <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
                     01 · Packages
                   </span>
-                  <h2 className="font-serif text-4xl sm:text-5xl mt-1">
+                  <h2 className="font-serif text-3xl sm:text-5xl mt-1">
                     Christmas <em>rates.</em>
                   </h2>
                 </div>
                 <p className="text-xs font-mono text-muted">
-                  All prices reflect the seasonal 20%–30% discount applied.
+                  Seasonal 20%–30% discount already applied below.
                 </p>
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-3">
+              <div className="rounded-2xl border border-line bg-bg/85 backdrop-blur-xs overflow-hidden grid lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-line">
                 {TIERS.map((tier, idx) => {
                   const basePrice = currency === 'PHP' ? tier.pricePHP : tier.priceUSD;
                   const discountedPrice = basePrice * (1 - tier.discount / 100);
+                  const savings = basePrice - discountedPrice;
 
                   return (
                     <motion.div
                       key={tier.id}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.55, delay: 0.15 + idx * 0.08, ease }}
-                      className={`relative flex flex-col justify-between rounded-2xl border p-6 sm:p-8 transition-all duration-300 ${
-                        tier.popular
-                          ? 'border-fg bg-bg shadow-[0_24px_60px_-20px_rgba(0,0,0,0.22)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)]'
-                          : 'border-line bg-bg/75 hover:border-fg/40'
+                      transition={{ duration: 0.5, delay: 0.12 + idx * 0.07, ease }}
+                      className={`relative flex flex-col justify-between p-6 sm:p-8 transition-colors ${
+                        tier.popular ? 'bg-fg/[0.03]' : 'bg-transparent'
                       }`}
                     >
+                      {/* Subtle top ink rule for recommended tier */}
+                      {tier.popular && (
+                        <div
+                          className="absolute inset-x-0 top-0 h-[2px] bg-fg"
+                          aria-hidden="true"
+                        />
+                      )}
+
                       <div>
                         {/* Card Top Row */}
                         <div className="flex items-center justify-between gap-2 mb-6">
@@ -313,12 +355,12 @@ export default function PricingPage() {
 
                           <div className="flex items-center gap-2">
                             {tier.popular && (
-                              <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-fg text-bg font-medium">
-                                Most Popular
+                              <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-fg text-bg font-medium">
+                                Recommended
                               </span>
                             )}
-                            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
-                              -{tier.discount}% XMAS
+                            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-line text-fg">
+                              -{tier.discount}%
                             </span>
                           </div>
                         </div>
@@ -330,17 +372,21 @@ export default function PricingPage() {
                           {tier.tagline}
                         </p>
 
-                        {/* Price Block */}
+                        {/* Price & Exact Savings Block */}
                         <div className="mt-7 pt-6 border-t border-line">
-                          <div className="flex items-baseline gap-2.5">
-                            <span className="text-xs font-mono uppercase tracking-wider text-muted">
-                              Starts at
-                            </span>
-                            <span className="font-mono text-sm text-muted line-through tabular-nums">
-                              {formatMoney(basePrice, currency)}
+                          <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                            <div className="flex items-baseline gap-2">
+                              <span className="uppercase tracking-wider text-muted">Starts at</span>
+                              <span className="text-muted line-through tabular-nums">
+                                {formatMoney(basePrice, currency)}
+                              </span>
+                            </div>
+                            <span className="text-fg font-medium tabular-nums">
+                              Save {formatMoney(savings, currency)}
                             </span>
                           </div>
-                          <div className="flex items-baseline justify-between mt-1">
+
+                          <div className="flex items-baseline justify-between mt-1.5">
                             <span className="font-serif text-5xl text-fg tabular-nums tracking-tight">
                               {formatMoney(discountedPrice, currency)}
                             </span>
@@ -382,12 +428,13 @@ export default function PricingPage() {
               </div>
 
               {/* Project Development Fee Disclaimer Note */}
-              <div className="mt-8 rounded-2xl border border-line bg-fg/[0.03] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg px-2.5 py-1 rounded-full border border-line bg-bg self-start sm:self-auto shrink-0">
+              <div className="mt-6 rounded-xl border border-line bg-bg/70 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg px-2.5 py-0.5 rounded-full border border-line bg-bg self-start sm:self-auto shrink-0">
                   Note
                 </span>
                 <p className="leading-relaxed">
-                  Listed rates cover the <strong className="text-fg font-medium">project development fee only</strong>.
+                  Listed rates cover the{' '}
+                  <strong className="text-fg font-medium">project development fee only</strong>.
                   Final pricing may vary depending on scope or if your project includes hosting,
                   cloud services, custom domains, or third-party subscriptions.
                 </p>
@@ -395,8 +442,8 @@ export default function PricingPage() {
             </section>
 
             {/* REFERRAL PARTNER PROGRAM SECTION */}
-            <section id="referral-program" className="pt-8 sm:pt-12 scroll-mt-20">
-              <div className="relative rounded-3xl border border-line bg-bg/80 backdrop-blur-xs p-6 sm:p-12 overflow-hidden">
+            <section id="referral-program" className="pt-6 sm:pt-10 scroll-mt-20">
+              <div className="relative rounded-2xl border border-line bg-bg/85 backdrop-blur-xs p-6 sm:p-10 overflow-hidden">
                 {/* Architectural Corner Crosshairs */}
                 <span className="pointer-events-none absolute top-3 left-4 font-mono text-xs text-muted select-none">
                   +
@@ -414,12 +461,11 @@ export default function PricingPage() {
                 <div className="grid gap-10 lg:grid-cols-12 items-start">
                   {/* Left: Copy & Steps */}
                   <div className="lg:col-span-7">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-line bg-fg/[0.04] font-mono text-[10px] uppercase tracking-[0.2em] text-fg mb-5">
-                      <Users className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>02 · Referral Partner Program</span>
-                    </div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                      02 · Referral Partner Program
+                    </span>
 
-                    <h2 className="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-[-0.025em]">
+                    <h2 className="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-[-0.025em] mt-2">
                       Refer a client,
                       <br />
                       <em className="text-muted">earn 5% – 10%.</em>
@@ -443,7 +489,7 @@ export default function PricingPage() {
                   </div>
 
                   {/* Right: Interactive Referral Earnings Calculator */}
-                  <div className="lg:col-span-5 rounded-2xl border border-line bg-bg p-6 sm:p-7 shadow-sm">
+                  <div className="lg:col-span-5 rounded-xl border border-line bg-bg p-6 sm:p-7">
                     <div className="flex items-center justify-between border-b border-line pb-4 mb-5">
                       <span className="font-serif italic text-2xl text-fg">
                         Commission Estimator
@@ -453,8 +499,33 @@ export default function PricingPage() {
                       </span>
                     </div>
 
+                    {/* Quick-Tap Presets */}
+                    <div className="grid grid-cols-4 gap-2 mb-5">
+                      {presets.map((preset) => {
+                        const isActive = activeEstimate === preset.value;
+                        return (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            onClick={() =>
+                              currency === 'PHP'
+                                ? setEstimatePHP(preset.value)
+                                : setEstimateUSD(preset.value)
+                            }
+                            className={`py-1.5 rounded-lg border font-mono text-xs transition-all cursor-pointer ${
+                              isActive
+                                ? 'border-fg bg-fg text-bg font-medium'
+                                : 'border-line bg-transparent text-muted hover:border-fg/50 hover:text-fg'
+                            }`}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
                     <label className="block">
-                      <div className="flex items-baseline justify-between text-xs font-mono text-muted mb-2.5">
+                      <div className="flex items-baseline justify-between text-xs font-mono text-muted mb-2">
                         <span>Project Value</span>
                         <span className="text-fg text-base font-semibold tabular-nums">
                           {formatMoney(activeEstimate, currency)}
@@ -492,7 +563,7 @@ export default function PricingPage() {
                     </label>
 
                     <div className="mt-6 pt-5 border-t border-line/80 grid grid-cols-2 gap-3">
-                      <div className="rounded-xl border border-line bg-fg/[0.03] p-3.5">
+                      <div className="rounded-xl border border-line bg-fg/[0.02] p-3.5">
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-muted">
                           Standard (5%)
                         </span>
@@ -501,7 +572,7 @@ export default function PricingPage() {
                         </span>
                       </div>
 
-                      <div className="rounded-xl border border-fg/40 bg-fg/[0.06] p-3.5">
+                      <div className="rounded-xl border border-fg/40 bg-fg/[0.05] p-3.5">
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-fg">
                           Full System (10%)
                         </span>

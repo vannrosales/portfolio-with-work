@@ -10,10 +10,10 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 sm:py-40 scroll-mt-10">
+    <section id="contact" className="py-20 sm:py-32 scroll-mt-10">
       <ScrollReveal className="flex items-center justify-between text-xs text-muted border-t border-line pt-6">
         <span>Get in touch</span>
-        <span className="tabular-nums">(10)</span>
+        <span className="tabular-nums">(07)</span>
       </ScrollReveal>
 
       <h2 className="font-serif text-[22vw] sm:text-[16vw] lg:text-[13rem] leading-[0.85] tracking-[-0.04em] mt-10">
